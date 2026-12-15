@@ -23,7 +23,7 @@ def get_engine():
 def load_data():
  engine = get_engine()
  with engine.connect() as conn:
- df_clean = pd.read_sql(
+    df_clean = pd.read_sql(
  text("SELECT * FROM public.earthquakes_clean ORDER BY event_time DESC"),
  conn,
  )
@@ -63,6 +63,6 @@ with col_left:
 with col_right:
  st.subheader("Earthquake Epicenter Map")
  if len(filtered) > 0:
- st.map(filtered.rename(columns={"latitude": "lat", "longitude": "lon"}))
-st.subheader("Cleaned Earthquake Records")
-st.dataframe(filtered, use_container_width=True)
+    st.map(filtered.rename(columns={"latitude": "lat", "longitude": "lon"}))
+    st.subheader("Cleaned Earthquake Records")
+    st.dataframe(filtered, use_container_width=True)
