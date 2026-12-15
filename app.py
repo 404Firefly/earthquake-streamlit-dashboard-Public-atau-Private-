@@ -39,7 +39,7 @@ def get_engine():
         username=config["postgres.orwltvojxazeoeigrzrh"],
         password=config["iIjgYnqpI2RhDN09"],
         host=config["aws-1-eu-west-1.pooler.supabase.com"],
-        port=int(config["5432"]),
+        port=int(config[5432]),
         database=config["postgres"],
         query={"sslmode": "require"},
     )
